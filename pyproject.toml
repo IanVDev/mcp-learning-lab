@@ -1,0 +1,39 @@
+[project]
+name = "mcp-learning-lab"
+version = "0.1.0"
+description = "Reference implementation of secure MCP servers in Python (FastMCP) — allowlist + input validation + fail-closed."
+license = { text = "MIT" }
+keywords = ["mcp", "model-context-protocol", "fastmcp", "anthropic", "security", "reference-implementation"]
+requires-python = ">=3.10"
+readme = "README.md"
+authors = [{ name = "Ian Vilhena" }]
+dependencies = [
+    "mcp>=1.2.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["projects"]
+python_files = ["test_*.py"]
+# importlib mode: each project under projects/ keeps its own conftest.py and
+# can name its tests test_server.py without colliding with peer projects.
+addopts = "-v --tb=short --import-mode=importlib"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+# Este repositorio e um portfolio multi-projeto, nao um pacote Python instalavel.
+# Forcamos setuptools a nao descobrir pacotes — instale dependencias com:
+#   pip install "mcp>=1.2.0" "pytest>=8.0"
+# ou use o pip install -e . que respeitara a config abaixo.
+[tool.setuptools]
+py-modules = []
+
+[tool.setuptools.packages.find]
+include = []
+exclude = ["*"]
